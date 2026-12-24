@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>body{font:16px system-ui;padding:16px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}
+input,select,textarea,button{box-sizing:border-box;width:100%;margin:6px 0;padding:12px;font:inherit;border-radius:8px}
+button{background:#6d28d9;color:#fff;border:0}</style>
+<h2>Kartochka buyurtmasi</h2>
+<select id="x"><option>To‘liq paket</option><option>Faqat cover</option><option>Faqat tavsif</option></select>
+<input id="n" placeholder="Mahsulot nomi">
+<textarea id="i" placeholder="Xususiyatlari va istaklar" maxlength="500"></textarea>
+<input id="t" type="tel" placeholder="Telefon raqamingiz">
+<button onclick="send()">Buyurtma yuborish</button>
+<script>
+Telegram.WebApp.ready();
+function send(){
+ if(!n.value||!t.value) return Telegram.WebApp.showAlert("Nom va telefonni yozing");
+ Telegram.WebApp.sendData(JSON.stringify({Xizmat:x.value,Mahsulot:n.value,Izoh:i.value,Telefon:t.value}));
+}
+</script>
